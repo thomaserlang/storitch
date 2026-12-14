@@ -38,7 +38,7 @@ RUN apt-get -y update && \
     # IM
     libpng16-16 libpng-dev libgomp1 ghostscript libxml2-dev libxml2-utils libtiff-dev libfontconfig1-dev libfreetype6-dev fonts-dejavu liblcms2-2 liblcms2-dev libtcmalloc-minimal4 \
     # Install manually to prevent deleting with -dev packages
-    libxext6 libbrotli1 && \
+    libxext6 libbrotli1 libomp5 && \
     export CC=clang CXX=clang++ && \
     # Building libjxl
     git clone -b v${LIBJXL_VERSION} https://github.com/libjxl/libjxl.git --depth 1 --recursive --shallow-submodules && \
