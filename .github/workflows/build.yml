@@ -35,6 +35,27 @@ jobs:
           images: thomaserlang/storitch
 
       -
+        name: Build image for testing
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: storitch:ci-test
+          cache-from: type=registry,ref=thomaserlang/storitch:latest
+
+      -
+        name: Test built image
+        run: |
+          docker run --rm --entrypoint sh storitch:ci-test -c 'magick --version && python storitch/runner.py --help'
+          docker build -t storitch:ci-pytest -f - . <<'EOF'
+          FROM storitch:ci-test
+          COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+          RUN uv sync --locked --no-cache
+          ENTRYPOINT ["pytest"]
+          EOF
+          docker run --rm -v "$PWD/tests:/app/tests:ro" storitch:ci-pytest
+
+      -
         name: Build and push
         uses: docker/build-push-action@v7
         with:
