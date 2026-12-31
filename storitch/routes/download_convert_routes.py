@@ -201,16 +201,14 @@ async def imagemagick_convert(path: str, save_path: str, args: dict[str, int]) -
 
 
 def _get_size(arguments: str, convert_args: dict[str, int]) -> str:
-    size_match = re.search(r'SX([0-9]+)|SY([0-9]+)', arguments, re.I)
-    if size_match:
-        if size_match.group(1):
-            is_allowed_resize_size(int(size_match.group(1)))
-            convert_args['width'] = int(size_match.group(1))
-            return f'SX{size_match.group(1)}'
-        if size_match.group(2):
-            is_allowed_resize_size(int(size_match.group(2)))
-            convert_args['height'] = int(size_match.group(2))
-            return f'SY{size_match.group(2)}'
+    # SX takes precedence even when SY appears first in the URL.
+    for prefix, dimension in (('SX', 'width'), ('SY', 'height')):
+        match = re.search(prefix + r'([0-9]+)', arguments, re.I)
+        if match:
+            size = int(match.group(1))
+            is_allowed_resize_size(size)
+            convert_args[dimension] = size
+            return f'{prefix}{match.group(1)}'
     return ''
 
 
