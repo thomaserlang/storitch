@@ -18,7 +18,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 FROM python:3.15-slim-trixie
 
 # ImageMagick (https://github.com/dooman87/imagemagick-docker)
-ARG IM_VERSION=7.1.2-37
+ARG IM_VERSION=7.1.2-39
 ARG LIB_HEIF_VERSION=1.23.7
 ARG LIB_AOM_VERSION=3.15.3
 ARG LIB_WEBP_VERSION=1.6.0
